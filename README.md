@@ -26,12 +26,12 @@ Sätts lokalt i körkonfigurationen (checka inte in riktiga lösenord i Git; URL
 ## Collections, ansvar och valideringsregler
 Alla elever ska skapa samtliga collections nedan i både sin ordinarie databas och sin testdatabas med samma valideringsregler (`Validation Action: Error`, `Validation Level: Strict`).
 
-| Elev | Collection | Java-klass | Fält och datatyper | Obligatoriskt fält (sträng) |
-| :--- | :--- | :--- | :--- | :--- |
-| `Richard Larsson Ivarsson` | `drinks` | `Drink` | `id` (`String`), `name` (`String`), `type` (`String`), `alcoholPercentage` (`Double`), `volumeMl` (`Integer`)  | `name`, `alcoholPercentage` |
-| `<Elev 2>` | `<collection_2>` | `<Klass2>` | `id` (`String`), `<fält>` (`String`), ... | `<fält>` |
+| Elev                       | Collection | Java-klass | Fält och datatyper                                                                                            | Obligatoriskt fält (sträng) |
+|:---------------------------|:-----------|:-----------|:--------------------------------------------------------------------------------------------------------------|:----------------------------|
+| `Richard Larsson Ivarsson` | `drinks`   | `Drink`    | `id` (`String`), `name` (`String`), `type` (`String`), `alcoholPercentage` (`Double`), `volumeMl` (`Integer`) | `name`, `alcoholPercentage` |
+| `Martin Primerano`         | `food`     | `Food`     | `id` (`String`), `name` (`String`), `category` (`String`), `vegetarian`  (`Boolean`)                          | `name`                      |
 
-### JSON-valideringsregel (`drinks`)
+### JSON-valideringsregel (`drinks`)    
 Kräver att det obligatoriska fältet finns och är en sträng (tom sträng tillåts, ingen minsta längd):
 
 ```json
@@ -45,6 +45,22 @@ Kräver att det obligatoriska fältet finns och är en sträng (tom sträng till
       },
       "alcoholPercentage": {
         "bsonType": "double"
+      }
+    }
+  }
+}
+```
+
+### JSON-valideringsregel (`food`)
+
+```json
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": ["name"],
+    "properties": {
+      "name": {
+        "bsonType": "string"
       }
     }
   }
