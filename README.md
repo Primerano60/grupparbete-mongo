@@ -30,6 +30,7 @@ Alla elever ska skapa samtliga collections nedan i både sin ordinarie databas o
 |:---------------------------|:-----------|:-----------|:--------------------------------------------------------------------------------------------------------------|:----------------------------|
 | `Richard Larsson Ivarsson` | `drinks`   | `Drink`    | `id` (`String`), `name` (`String`), `type` (`String`), `alcoholPercentage` (`Double`), `volumeMl` (`Integer`) | `name`, `alcoholPercentage` |
 | `Martin Primerano`         | `food`     | `Food`     | `id` (`String`), `name` (`String`), `category` (`String`), `vegetarian`  (`Boolean`)                          | `name`                      |
+| `Dario Lagos`              | `desserts` | `Dessert` | `id` (`String`), `name` (`String`), `category` (`String`), `glutenFree` (`Boolean`) | `name` |
 
 ### JSON-valideringsregel (`drinks`)    
 Kräver att det obligatoriska fältet finns och är en sträng (tom sträng tillåts, ingen minsta längd):
@@ -52,6 +53,21 @@ Kräver att det obligatoriska fältet finns och är en sträng (tom sträng till
 ```
 
 ### JSON-valideringsregel (`food`)
+
+```json
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": ["name"],
+    "properties": {
+      "name": {
+        "bsonType": "string"
+      }
+    }
+  }
+}
+```
+### JSON-valideringsregel (`desserts`)
 
 ```json
 {
