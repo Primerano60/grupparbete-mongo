@@ -27,18 +27,20 @@ class DessertRepositoryTest {
     @Test
     @DisplayName("Saves a dessert and fetches it by ID")
     void shouldSaveAndFetchDessertById() {
-        Dessert saved = dessertRepository.save(new Dessert("Risalamalta"));
+        Dessert saved = dessertRepository.save(new Dessert("Risalamalta", "Efterrätt", true));
 
         Optional<Dessert> fetched = dessertRepository.findById(saved.getId());
 
         assertTrue(fetched.isPresent());
         assertEquals("Risalamalta", fetched.get().getName());
+        assertEquals("Efterrätt", fetched.get().getCategory());
+        assertEquals(true, fetched.get().getGlutenFree());
     }
 
     @Test
     @DisplayName("Rejects saving dessert when required name is null")
     void shouldRejectNullNameAccordingToValidationRule() {
-        Dessert invalid = new Dessert(null);
+        Dessert invalid = new Dessert(null, "Efterrätt", false);
 
         assertThrows(DataIntegrityViolationException.class, () -> dessertRepository.save(invalid));
     }
