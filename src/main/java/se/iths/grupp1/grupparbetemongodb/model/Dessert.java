@@ -54,11 +54,8 @@ public class Dessert {
 
     @Override
     public String toString() {
-        return "Dessert{" +
-                "id='" + id + '\'' +
-                ", name='" + name + '\'' +
-                ", category='" + category + '\'' +
-                ", glutenFree=" + glutenFree +
-                '}';
+        String glutenText = Boolean.TRUE.equals(glutenFree) ? "Glutenfri" : "Innehåller gluten";
+        return name + " (" + category + ") - " + glutenText;
     }
+
 }
