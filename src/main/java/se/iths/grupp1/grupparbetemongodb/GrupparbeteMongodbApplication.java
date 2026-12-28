@@ -4,7 +4,9 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import se.iths.grupp1.grupparbetemongodb.model.Dessert;
 import se.iths.grupp1.grupparbetemongodb.model.Drink;
+import se.iths.grupp1.grupparbetemongodb.repository.DessertRepository;
 import se.iths.grupp1.grupparbetemongodb.repository.DrinkRepository;
 
 import java.util.List;
@@ -17,9 +19,11 @@ public class GrupparbeteMongodbApplication implements CommandLineRunner {
 
     //region repositories & constructor
     private final DrinkRepository drinkRepository;
+    private final DessertRepository dessertRepository;
 
-    public GrupparbeteMongodbApplication(DrinkRepository drinkRepository) {
+    public GrupparbeteMongodbApplication(DrinkRepository drinkRepository,  DessertRepository dessertRepository) {
         this.drinkRepository = drinkRepository;
+        this.dessertRepository = dessertRepository;
     }
     //endregion
 
@@ -50,5 +54,25 @@ public class GrupparbeteMongodbApplication implements CommandLineRunner {
             IO.println(savedDrink.toString());
         }
         //endregion
+
+        //region dessert
+
+        dessertRepository.deleteAll();
+
+        List<Dessert> dessertList = List.of(
+                new Dessert("Kladdkaka", "Kaka", false),
+                new Dessert("Kolakakor", "Småkaka", false),
+                new Dessert("Ris à la Malta", "Efterrätt", true),
+                new Dessert("Pepparkakscheesecake", "Tårta", true)
+        );
+
+        dessertRepository.saveAll(dessertList);
+
+        for (Dessert savedDessert : dessertRepository.findAll()) {
+            IO.println(savedDessert.toString());
+        }
+
+        //endregion
+
     }
 }
